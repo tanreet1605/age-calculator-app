@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import * as EmailValidator from 'email-validator';
 
 function Login() {
   const navigate = useNavigate();
@@ -18,6 +19,13 @@ function Login() {
       setError("Please fill in all fields.");
       return;
     }
+
+    if (!EmailValidator.validate(email)){
+      setError("Invalid email address.");
+      return;
+    }
+
+    console.log('EmailValidator.validate(email) - ', EmailValidator.validate(email))
 
     // Get users from local storage
     const users = JSON.parse(localStorage.getItem("users")) || [];

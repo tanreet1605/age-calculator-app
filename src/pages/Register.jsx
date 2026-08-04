@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import * as EmailValidator from 'email-validator';
+
 
 function Register() {
   const navigate = useNavigate();
@@ -18,6 +20,14 @@ function Register() {
       setError("Please fill in all fields.");
       return;
     }
+
+    if (!EmailValidator.validate(email)){
+      setError("Invalid email address.");
+      return;
+    }
+
+    console.log('EmailValidator.validate(email) - ', EmailValidator.validate(email))
+    
 
     // Check passwords
     if (password !== confirmPassword) {
